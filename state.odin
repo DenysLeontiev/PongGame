@@ -52,6 +52,7 @@ currentGameMode: gameMode.GameMode = .None
 currentMenuScreen: menuScreen.MenuScreen = .Main
 
 isGamePaused: bool = false
+enablePowerups : bool = true
 
 powerUps := [dynamic]PowerUp{}
 currentPowerUp: PowerUp

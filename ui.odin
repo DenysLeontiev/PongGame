@@ -90,15 +90,18 @@ drawPauseButton :: proc() -> (clicked: bool) {
 drawMenu :: proc() {
 	rl.ClearBackground(constants.BEIGE)
 
-	titleFontSize: i32 = 125
+	screenW := f32(rl.GetScreenWidth())
+	screenH := f32(rl.GetScreenHeight())
+
+	titleFontSize: i32 = 100
 	titleText: cstring = "Pong Game"
 	titleWidth := rl.MeasureText(titleText, titleFontSize)
-	titleY := rl.GetScreenHeight() / 4
+	titleY := screenH * 0.22
 
 	rl.DrawText(
 		titleText,
-		rl.GetScreenWidth() / 2 - titleWidth / 2,
-		titleY,
+		i32(screenW) / 2 - titleWidth / 2,
+		i32(titleY),
 		titleFontSize,
 		constants.BLACK,
 	)
@@ -106,28 +109,44 @@ drawMenu :: proc() {
 	rl.GuiSetStyle(rl.GuiControl.DEFAULT, i32(rl.GuiDefaultProperty.TEXT_SIZE), 24)
 
 	btnWidth: f32 = 150
-	btnHeight: f32 = 70
-	margin: f32 = 20
-	centerY := f32(rl.GetScreenHeight()) / 2
-	centerX := f32(rl.GetScreenWidth()) / 2
+	btnHeight: f32 = 60
+	margin: f32 = 24
+	centerX := screenW / 2
+	centerY := screenH / 2
 
-	if rl.GuiButton({centerX - btnWidth - margin / 2, centerY, btnWidth, btnHeight}, "Bot") {
+	// checkbox
+	checkSize: f32 = 24
+	checkText: cstring = "Power Ups"
+	labelW := f32(rl.MeasureText(checkText, 24))
+	gap: f32 = 8
+	rowW := checkSize + gap + labelW
+	checkX := centerX - rowW / 2
+	checkY := centerY - btnHeight / 2 - margin - checkSize - 6
+
+	rl.GuiCheckBox(
+		{checkX, checkY, checkSize, checkSize},
+		"",
+		&enablePowerups,
+	)
+	rl.DrawText(checkText, i32(checkX + checkSize + gap), i32(checkY), 24, constants.BLACK)
+
+	if rl.GuiButton({centerX - btnWidth - margin / 2, centerY - btnHeight / 2, btnWidth, btnHeight}, "Bot") {
 		currentGameMode = .Bot
 	}
 
-	if rl.GuiButton({centerX + margin / 2, centerY, btnWidth, btnHeight}, "PvP") {
+	if rl.GuiButton({centerX + margin / 2, centerY - btnHeight / 2, btnWidth, btnHeight}, "PvP") {
 		currentGameMode = .PvP
 	}
 
 	if rl.GuiButton(
-		{centerX - btnWidth / 2, centerY + btnHeight + margin, btnWidth, btnHeight},
+		{centerX - btnWidth / 2, centerY + btnHeight / 2 + margin, btnWidth, btnHeight},
 		"Settings",
 	) {
 		currentMenuScreen = .Settings
 	}
 
 	if rl.GuiButton(
-		{centerX - btnWidth / 2, centerY + 2 * (btnHeight + margin), btnWidth, btnHeight},
+		{centerX - btnWidth / 2, centerY + btnHeight / 2 + margin + btnHeight + margin, btnWidth, btnHeight},
 		"Quit",
 	) {
 		rl.CloseWindow()

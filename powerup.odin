@@ -25,9 +25,8 @@ spawnPowerUps :: proc() {
 
 		randomType := powerUpType.PowerUpType(rand.int_max(2) + 1) // 1=SpeedUp, 2=SlowDown
 
-		color: rl.Color = randomType == .SpeedUp \
-			? rl.Color{80, 220, 120, 255} \
-			: rl.Color{220, 80, 80, 255}
+		color: rl.Color =
+			randomType == .SpeedUp ? rl.Color{80, 220, 120, 255} : rl.Color{220, 80, 80, 255}
 
 		powerUp := PowerUp {
 			x                = xPos,
@@ -44,7 +43,7 @@ spawnPowerUps :: proc() {
 	}
 }
 
-POWERUP_SPAWN_DURATION: f32 : 0.45 
+POWERUP_SPAWN_DURATION: f32 : 0.45
 POWERUP_FADE_OUT_DURATION: f32 : 0.8
 
 drawPowerUps :: proc() {
@@ -57,11 +56,7 @@ drawPowerUps :: proc() {
 
 		fadeT: f32 = 1.0
 		if t > powerUp.lifeTimeDuration - POWERUP_FADE_OUT_DURATION {
-			fadeT = math.clamp(
-				(powerUp.lifeTimeDuration - t) / POWERUP_FADE_OUT_DURATION,
-				0,
-				1,
-			)
+			fadeT = math.clamp((powerUp.lifeTimeDuration - t) / POWERUP_FADE_OUT_DURATION, 0, 1)
 		}
 
 		alpha := u8(255.0 * eased * fadeT)
